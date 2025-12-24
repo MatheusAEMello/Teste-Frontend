@@ -1,0 +1,39 @@
+<div class="dropdown">
+  <button 
+    class="btn btn-sm dropdown-toggle"
+    [class]="buttonClass"
+    type="button" 
+    [id]="dropdownId" 
+    data-bs-toggle="dropdown" 
+    aria-expanded="false">
+    Ações
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" [attr.aria-labelledby]="dropdownId">
+    @for (action of actions; track action.label) {
+      <li>
+        @if (action.route) {
+          <a 
+            [routerLink]="action.route" 
+            class="dropdown-item"
+            [class]="action.className">
+            @if (action.icon) {
+              <i [class]="'bi ' + action.icon + ' me-2'"></i>
+            }
+            {{ action.label }}
+          </a>
+        } @else {
+          <button 
+            class="dropdown-item"
+            [class]="action.className"
+            (click)="onActionClick(action)">
+            @if (action.icon) {
+              <i [class]="'bi ' + action.icon + ' me-2'"></i>
+            }
+            {{ action.label }}
+          </button>
+        }
+      </li>
+    }
+  </ul>
+</div>
+

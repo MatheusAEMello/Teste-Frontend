@@ -1,0 +1,59 @@
+<aside 
+  class="sidebar" 
+  [class.sidebar-open]="isOpen"
+  [class.sidebar-closed]="!isOpen">
+  <div class="sidebar-content">
+    <div class="sidebar-header">
+      <h4 class="sidebar-logo">AdminPanel</h4>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (section of sections; track section.title) {
+        <div class="sidebar-section">
+          @if (section.title) {
+            <h6 class="sidebar-section-title">{{ section.title }}</h6>
+          }
+          <ul class="sidebar-menu">
+            @for (item of section.items; track item.label) {
+              <li class="sidebar-menu-item">
+                <a 
+                  [routerLink]="item.route" 
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="item.route === '/' ? {exact: true} : {exact: false}"
+                  class="sidebar-menu-link"
+                  [title]="item.label">
+                  @if (item.icon) {
+                    <i [class]="'bi ' + getIconClass(item.icon)"></i>
+                  }
+                  <span class="sidebar-menu-text">{{ item.label }}</span>
+                  @if (item.badge) {
+                    <span class="sidebar-badge">{{ item.badge }}</span>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">MM</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Matheus Mello</div>
+          <div class="sidebar-user-email">admin@paytech.com</div>
+        </div>
+        <i class="bi bi-chevron-right sidebar-user-arrow"></i>
+      </div>
+    </div>
+  </div>
+</aside>
+
+@if (isOpen) {
+  <div 
+    class="sidebar-overlay" 
+    (click)="closeSidebar()">
+  </div>
+}
+

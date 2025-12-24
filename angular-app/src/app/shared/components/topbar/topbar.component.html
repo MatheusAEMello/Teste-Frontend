@@ -1,0 +1,59 @@
+<header class="topbar" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+  <div class="topbar-content">
+    <div class="topbar-left">
+      <button 
+        type="button" 
+        class="btn btn-link topbar-toggle"
+        (click)="toggleSidebar()"
+        aria-label="Toggle sidebar">
+        <i class="bi bi-list"></i>
+      </button>
+      
+      <nav aria-label="breadcrumb" class="topbar-breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item">
+            <a routerLink="/">Home</a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="topbar-center">
+      <div class="topbar-search">
+        <i class="bi bi-search"></i>
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="Buscar..."
+          aria-label="Buscar">
+        <span class="topbar-search-shortcut">K</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button 
+        type="button" 
+        class="btn btn-link topbar-icon-btn position-relative"
+        aria-label="Notificações">
+        <i class="bi bi-bell"></i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          3
+        </span>
+      </button>
+
+      <button 
+        type="button" 
+        class="btn btn-link topbar-icon-btn"
+        aria-label="Mensagens">
+        <i class="bi bi-envelope"></i>
+      </button>
+
+      <div class="topbar-user">
+        <div class="topbar-user-avatar">MM</div>
+        <span class="topbar-user-name d-none d-md-inline">Matheus Mello</span>
+      </div>
+    </div>
+  </div>
+</header>
+

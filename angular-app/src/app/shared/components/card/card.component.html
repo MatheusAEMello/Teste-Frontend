@@ -1,0 +1,12 @@
+<div class="card" [class]="class">
+  <div class="card-body">
+    @if (title) {
+      <h5 class="card-title">{{ title }}</h5>
+    }
+    @if (subtitle) {
+      <h6 class="card-subtitle mb-2 text-muted">{{ subtitle }}</h6>
+    }
+    <ng-content></ng-content>
+  </div>
+</div>
+

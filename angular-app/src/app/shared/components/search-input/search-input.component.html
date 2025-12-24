@@ -1,0 +1,19 @@
+<div class="input-group">
+  <input
+    type="text"
+    class="form-control"
+    [placeholder]="placeholder"
+    [formControl]="searchControl"
+    autocomplete="off"
+  />
+  @if (hasValue) {
+    <button 
+      class="btn btn-outline-secondary" 
+      type="button" 
+      (click)="onClear()"
+      title="Limpar busca">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  }
+</div>
+

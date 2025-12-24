@@ -1,0 +1,78 @@
+<div class="container-fluid">
+  <div class="mb-4">
+    <h1 class="h3 mb-1">Editar Postagem</h1>
+    <p class="text-muted mb-0">Atualize os dados da postagem #{{ postagemId }}</p>
+  </div>
+
+  <app-error-alert [message]="error"></app-error-alert>
+
+  <app-card>
+    @if (loadingData) {
+      <app-loading message="Carregando dados da postagem..."></app-loading>
+    } @else if (loading) {
+      <app-loading message="Atualizando postagem..."></app-loading>
+    } @else {
+      <form [formGroup]="postagemForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <app-user-autocomplete
+            [control]="userIdControl"
+            label="Usuário"
+            placeholder="Buscar usuário por nome ou email..."
+            [required]="true"
+            (userSelected)="onUserSelected($event)">
+          </app-user-autocomplete>
+        </div>
+
+        <div class="mb-3">
+          <label for="title" class="form-label">Título <span class="text-danger">*</span></label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="title"
+            formControlName="title"
+            [class.is-invalid]="postagemForm.get('title')?.invalid && postagemForm.get('title')?.touched">
+          @if (postagemForm.get('title')?.invalid && postagemForm.get('title')?.touched) {
+            <div class="invalid-feedback">
+              @if (postagemForm.get('title')?.errors?.['required']) {
+                Título é obrigatório
+              }
+              @if (postagemForm.get('title')?.errors?.['minlength']) {
+                Título deve ter pelo menos 5 caracteres
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="body" class="form-label">Conteúdo <span class="text-danger">*</span></label>
+          <textarea 
+            class="form-control" 
+            id="body"
+            rows="10"
+            formControlName="body"
+            [class.is-invalid]="postagemForm.get('body')?.invalid && postagemForm.get('body')?.touched">
+          </textarea>
+          @if (postagemForm.get('body')?.invalid && postagemForm.get('body')?.touched) {
+            <div class="invalid-feedback">
+              @if (postagemForm.get('body')?.errors?.['required']) {
+                Conteúdo é obrigatório
+              }
+              @if (postagemForm.get('body')?.errors?.['minlength']) {
+                Conteúdo deve ter pelo menos 20 caracteres
+              }
+            </div>
+          }
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary" [disabled]="postagemForm.invalid || loading">
+            <i class="bi bi-check-circle me-2"></i>Atualizar
+          </button>
+          <a routerLink="/postagens/listar" class="btn btn-secondary">
+            <i class="bi bi-x-circle me-2"></i>Cancelar
+          </a>
+        </div>
+      </form>
+    }
+  </app-card>
+</div>

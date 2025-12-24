@@ -1,0 +1,35 @@
+@if (totalPages > 0) {
+  <nav [attr.aria-label]="ariaLabel">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="!canGoPrevious()">
+        <a class="page-link" (click)="goPrevious()" style="cursor: pointer;">
+          <i class="bi bi-chevron-left"></i>
+        </a>
+      </li>
+
+      @for (page of pages; track page) {
+        @if (page === '...') {
+          <li class="page-item disabled">
+            <span class="page-link">...</span>
+          </li>
+        } @else {
+          <li class="page-item" [class.active]="isPageActive(page)">
+            <a 
+              class="page-link" 
+              (click)="onPageClick(page)" 
+              style="cursor: pointer;">
+              {{ page }}
+            </a>
+          </li>
+        }
+      }
+
+      <li class="page-item" [class.disabled]="!canGoNext()">
+        <a class="page-link" (click)="goNext()" style="cursor: pointer;">
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+}
+

@@ -1,0 +1,15 @@
+@if (message) {
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle me-2"></i>
+    {{ message }}
+    @if (dismissible) {
+      <button 
+        type="button" 
+        class="btn-close" 
+        (click)="onDismiss()"
+        aria-label="Fechar">
+      </button>
+    }
+  </div>
+}
+
